@@ -1,6 +1,5 @@
-
 def isPalindrome(x: int) -> bool:
-    if x < 10 and x >=0:
+    if x < 10 and x >= 0:
         return True
     if x < 0:
         return False
@@ -13,5 +12,6 @@ def isPalindrome(x: int) -> bool:
             return False
     return True
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     print(isPalindrome(-121))

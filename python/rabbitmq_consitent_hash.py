@@ -5,18 +5,20 @@ import time
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-load_dotenv(os.path.join(BASE_DIR, '.env'), override=True, verbose=True)
+load_dotenv(os.path.join(BASE_DIR, ".env"), override=True, verbose=True)
 
 credentials = pika.PlainCredentials(
-    os.environ.get('AMQP_USERNAME', 'username'),
-    os.environ.get('AMQP_PASSWORD', 'password')
+    os.environ.get("AMQP_USERNAME", "username"),
+    os.environ.get("AMQP_PASSWORD", "password"),
+)
+conn = pika.BlockingConnection(
+    pika.ConnectionParameters(
+        host=os.environ.get("AMQP_HOST", "amqp_host"),
+        virtual_host=os.environ.get("AMQP_VHOST", "amqp_vhost"),
+        credentials=credentials,
     )
-conn = pika.BlockingConnection(pika.ConnectionParameters(
-    host=os.environ.get('AMQP_HOST', 'amqp_host'),
-    virtual_host=os.environ.get('AMQP_VHOST', 'amqp_vhost'),
-    credentials=credentials
-    ))
-ch   = conn.channel()
+)
+ch = conn.channel()
 
 ch.exchange_declare(exchange="e", exchange_type="x-consistent-hash", durable=True)
 

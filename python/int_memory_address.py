@@ -15,4 +15,4 @@ address_y = address_x + (10 * 32)  # 11381664 + 320
 print(ctypes.cast(address_y, ctypes.py_object).value)  # 15
 
 
-print(x.bit_length()) # 3
+print(x.bit_length())  # 3

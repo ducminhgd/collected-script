@@ -12,16 +12,16 @@ PROJECT_IDS = [
 DELETE_PROTECTED = False
 
 GL_CLIENT = Gitlab(
-    url=os.environ.get('GITLAB_HOST', ''),
-    private_token=os.environ.get('GITLAB_PRIVATE_TOKEN', None),
-    job_token=os.environ.get('GITLAB_JOB_TOKEN', None)
+    url=os.environ.get("GITLAB_HOST", ""),
+    private_token=os.environ.get("GITLAB_PRIVATE_TOKEN", None),
+    job_token=os.environ.get("GITLAB_JOB_TOKEN", None),
 )
 
 DELETE_TAGS = [
     # "v1.51.0",
 ]
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     # # DELETE non protected
     # for pid in PROJECT_IDS:
     #     project: Project = GL_CLIENT.projects.get(pid)
@@ -36,10 +36,10 @@ if __name__ == '__main__':
     # DELETE RELEASE BRANCHES
     for pid in PROJECT_IDS:
         project: Project = GL_CLIENT.projects.get(pid)
-        print('PROJECT: ' + project.name)
+        print("PROJECT: " + project.name)
         for delete_item in DELETE_TAGS:
             try:
                 project.tags.delete(delete_item)
-                print(f'\t{delete_item}: DELETED')
+                print(f"\t{delete_item}: DELETED")
             except GitlabDeleteError:
                 ...
